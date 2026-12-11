@@ -28,17 +28,21 @@ const INVENTORY = [
  */
 function getIds(items) {
   // TODO
+  return items.map((item) => item.id);
 }
+console.log(getIds(INVENTORY));
 
-/**
+/**getCategories--------------------------------------------------------------------------------
  * @param {Item[]} items
  * @returns {string[]} categories of given items
  */
 function getCategories(items) {
   // TODO
+  return items.map((item) => item.category);
 }
+console.log(getCategories(INVENTORY));
 
-/**
+/**getSkus--------------------------------------------------------------------------------
  * Vendors often use SKUs (Stock Keeping Units) to manage their inventory.
  * SKU formats are not standardized, so for this exercise, we will use the format
  * "[id]#[name]#[name length]"
@@ -49,54 +53,100 @@ function getCategories(items) {
  */
 function getSkus(items) {
   // TODO
-}
 
-/**
+  return items.map((sku) => `${sku.id}#${sku.name}#${sku.name.length}`);
+}
+console.log(getSkus(INVENTORY));
+
+/**getFruits--------------------------------------------------------------------------------
  * @param {Item[]} items
  * @returns {Item[]} all items in the "fruit" category
  */
 function getFruits(items) {
   // TODO
-}
 
-/**
+  const fruitItems = items.filter((item) => {
+    return item.category === "fruit";
+  });
+  return fruitItems;
+}
+console.log(getFruits(INVENTORY));
+
+/**getItemsByCategory--------------------------------------------------------------------------------
  * @param {Item[]} items
  * @param {string} category
  * @returns {Item[]} all items in the given category
  */
 function getItemsByCategory(items, category) {
   // TODO
+  //console.log(INVENTORY, items.category(category));
+
+  const theCategory = items.filter((item) => {
+    return item.category === category;
+  });
+  return theCategory;
 }
 
-/**
+console.log(getItemsByCategory(INVENTORY, "vegetable"));
+
+/**getCheapItems--------------------------------------------------------------------------------
  * An item is considered "cheap" if its price is $2.50 or less.
  * @param {Item[]} items
  * @returns {Item[]} all cheap items
  */
 function getCheapItems(items) {
   // TODO
-}
 
-/**
+  const cheapItems = items.filter((item) => {
+    return item.price <= 2.5;
+  });
+  return cheapItems;
+}
+console.log(getCheapItems(INVENTORY));
+
+/**countItems--------------------------------------------------------------------------------
  * @param {Item[]} items
  * @returns {number} the total quantity of all items given
  */
 function countItems(items) {
   // TODO
+  const totalQuantity = items.reduce((accumulator, current) => {
+    accumulator = accumulator + current.quantity;
+    return accumulator;
+  }, 0);
+  return totalQuantity;
 }
+console.log(countItems(INVENTORY));
 
-/**
+/**getTotalCost--------------------------------------------------------------------------------
  * @param {Item[]} items
  * @returns {number} the cost of purchasing every single item
  */
 function getTotalCost(items) {
   // TODO
-}
+  const finalCost = items.reduce((accumulator, current) => {
+    accumulator = current.quantity * current.price + accumulator;
+    return accumulator;
+  }, 0);
 
-/**
+  return finalCost;
+}
+console.log(getTotalCost(INVENTORY));
+
+/**getMostExpensiveItem--------------------------------------------------------------------------------
  * @param {Item[]} items
  * @returns {Item} the item with the highest price
  */
 function getMostExpensiveItem(items) {
   // TODO
+
+  const highestPrice = items.reduce((accumulator, current) => {
+    if (current.price > accumulator.price) {
+      return (accumulator = current);
+    } else {
+      return accumulator;
+    }
+  }, items[0]);
+  return highestPrice;
 }
+console.log(getMostExpensiveItem(INVENTORY));
